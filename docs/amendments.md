@@ -416,6 +416,16 @@ Not done here: the champion. T70 crowns the winner of the final playoff game, bu
 - **A real outage still shows.** Once the retries are spent, or on an error that is not transient (a login failure), the exception reaches the function, `FinalizeWeek` fails, and the host records the failed run and its exception.
 - **Not this:** a 20 October cold start where one page request timed out waiting for the function to start ("Timed out waiting for the function start call"); it has not recurred, and is the host, not SQL.
 
+## A50 · TLS 1.3 minimum on the Function App
+
+2026-12-06. Part of a post-quantum review of every repo.
+
+- **The threat:** traffic recorded today can be decrypted once a quantum computer breaks the classical key exchange (ECDH). The defence is a hybrid post-quantum key exchange (X25519MLKEM768), which exists only in TLS 1.3.
+- **The change:** the Function App's `minTlsVersion` goes from `1.2` to `1.3`, so no client can fall back to a TLS 1.2 handshake that has no post-quantum option. Whether Azure's front end offers the hybrid group is Microsoft's side; this removes the fallback.
+- **Who is affected:** the page's browsers, the deploy smoke check (`curl` on `ubuntu-latest`, `deploy.yml`) and the runbook's manual `curl` checks. All of them speak TLS 1.3; a hand-run `curl` needs OpenSSL 1.1.1 or later.
+- **Not changed:** the storage account and the SQL server stay at TLS 1.2. Only the Function App reaches them, from inside Azure (A30).
+- **Unproven until deploy:** nothing here shows Flex Consumption accepting `1.3`; if it refuses, the `infra` job fails before the smoke step, and the fix is to revert this one value.
+
 ## What the original design got wrong
 
 The design now states what's true. Most of its mistakes are recorded where they were fixed (D5, A6, A7, A9, A12, A16, A17, A19, §13); these three are worth keeping here.

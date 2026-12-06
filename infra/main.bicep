@@ -174,7 +174,7 @@ resource functions 'Microsoft.Web/sites@2024-04-01' = {
       }
     }
     siteConfig: {
-      minTlsVersion: '1.2'
+      minTlsVersion: '1.3' // hybrid ML-KEM needs TLS 1.3
       ftpsState: 'Disabled'
       http20Enabled: true
       cors: {
