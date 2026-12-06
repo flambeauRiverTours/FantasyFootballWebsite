@@ -426,6 +426,17 @@ Not done here: the champion. T70 crowns the winner of the final playoff game, bu
 - **Not changed:** the storage account and the SQL server stay at TLS 1.2. Only the Function App reaches them, from inside Azure (A30).
 - **Unproven until deploy:** nothing here shows Flex Consumption accepting `1.3`; if it refuses, the `infra` job fails before the smoke step, and the fix is to revert this one value.
 
+## A51 · SQL server auditing, sign-ins and permission changes only
+
+2026-12-06. Part of a security hygiene pass. (A50 is the Function App's TLS 1.3.)
+
+- **The gap:** nothing recorded who signed in to SQL, or who changed a user, role or permission. Entra-only sign-in (A30) is the control on an open firewall; auditing is how a misuse of it would be seen afterwards.
+- **The change:** server-level auditing (`auditingSettings`) to Azure Monitor, sent to the existing Log Analytics workspace through a diagnostic setting on `master` with the `SQLSecurityAuditEvents` category, as Azure requires for server-level audit to Azure Monitor. Five groups only: successful and failed database authentication, and database principal, role member and permission changes.
+- **Why so few groups:** the site costs ≈ $0.25 a month (§13). `BATCH_COMPLETED_GROUP`, the portal's default, logs every query; these five log a few thousand sign-ins a month and almost no changes, a few MB, well inside the 5 GB free and the 0.16 GB daily cap. Expected cost $0.00.
+- **Auto-pause is unaffected.** Microsoft's list of features that prevent a serverless database from auto-pausing (geo-replication, long-term retention, a DNS alias, a Data Sync sync database, an elastic jobs database) does not include auditing. Updating or viewing the auditing policy does resume the database, so each deploy's `auditingSettings` may wake it; the deploy's migrate job already signs in to it every run (A40), so a deploy wakes it either way.
+- **Not this:** Defender for SQL (threat detection, vulnerability assessment), about $15 a month for one server, sixty times the site's bill. Its periodic scans would also resume the database.
+- **Unproven until deploy:** the template builds; nothing yet shows Azure accepting it on the free-offer database (lessons: a what-if verifies `infra/`). If it fails, the `infra` job fails before migrate; the fix is to remove these resources.
+
 ## What the original design got wrong
 
 The design now states what's true. Most of its mistakes are recorded where they were fixed (D5, A6, A7, A9, A12, A16, A17, A19, §13); these three are worth keeping here.

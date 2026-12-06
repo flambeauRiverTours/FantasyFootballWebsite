@@ -13,6 +13,8 @@ built on its branch (A48); head-to-head can be switched on (A44). One T61 check 
       the chain, for a league recreated from scratch. Not needed while the chain is intact.
 - [ ] **T61** Domain 4b, item 16: try dropping the queue and table storage roles now that identity
       storage is live. The runbook's role list changes with it.
+- [ ] **T75** SQL auditing to Log Analytics (A51), sign-ins and permission changes only: done
+      when the deploy's infra job succeeds and an audit row is visible in the workspace.
 
 ## Watch
 

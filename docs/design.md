@@ -417,6 +417,7 @@ Core has no Azure dependency, and that's the point of the layout: the bugs that 
 | Storage account | Standard LRS | Functions needs it regardless; it also holds the player map and the current season. No free grant, so the host's own traffic is the bill | ≈ $0.15, measured |
 | Azure SQL | Serverless, free offer | Off the request path since A16 | $0.00 |
 | Log Analytics + App Insights | Pay-as-you-go | Ingest capped at 0.16 GB/day to stay inside the 5 GB free | $0.00 |
+| SQL auditing | Log Analytics | Sign-ins and permission changes only, no Defender (A51) | $0.00 |
 | Failure alert | Metric alert | Emails when a request or timer run fails; 404 and 499 don't count (A35) | ≈ $0.10 |
 | **Total** | | | **≈ $0.25** |
 

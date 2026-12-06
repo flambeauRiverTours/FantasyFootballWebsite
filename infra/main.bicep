@@ -278,6 +278,48 @@ resource sqlDatabase 'Microsoft.Sql/servers/databases@2023-08-01' = {
   }
 }
 
+// Server auditing to the workspace (A51): sign-ins and principal, role and permission
+// changes only, a few MB a month inside the free 5 GB. No BATCH_COMPLETED_GROUP, which
+// logs every query. Auditing does not stop auto-pause; Defender for SQL stays off (about $15 a month)
+resource sqlMaster 'Microsoft.Sql/servers/databases@2023-08-01' existing = {
+  parent: sqlServer
+  name: 'master'
+}
+
+// server-level audit events reach Azure Monitor through master's diagnostic setting
+resource sqlAuditDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
+  name: 'audit-to-workspace'
+  scope: sqlMaster
+  properties: {
+    workspaceId: workspace.id
+    logs: [
+      {
+        category: 'SQLSecurityAuditEvents'
+        enabled: true
+      }
+    ]
+  }
+}
+
+resource sqlAuditing 'Microsoft.Sql/servers/auditingSettings@2023-08-01' = {
+  parent: sqlServer
+  name: 'default'
+  dependsOn: [
+    sqlAuditDiagnostics
+  ]
+  properties: {
+    state: 'Enabled'
+    isAzureMonitorTargetEnabled: true
+    auditActionsAndGroups: [
+      'SUCCESSFUL_DATABASE_AUTHENTICATION_GROUP'
+      'FAILED_DATABASE_AUTHENTICATION_GROUP'
+      'DATABASE_PRINCIPAL_CHANGE_GROUP'
+      'DATABASE_ROLE_MEMBER_CHANGE_GROUP'
+      'DATABASE_PERMISSION_CHANGE_GROUP'
+    ]
+  }
+}
+
 resource alerts 'Microsoft.Insights/actionGroups@2023-01-01' = {
   name: 'ag-${namePrefix}'
   location: 'global'
