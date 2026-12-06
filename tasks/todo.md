@@ -13,6 +13,8 @@ built on its branch (A48); head-to-head can be switched on (A44). One T61 check 
       the chain, for a league recreated from scratch. Not needed while the chain is intact.
 - [ ] **T61** Domain 4b, item 16: try dropping the queue and table storage roles now that identity
       storage is live. The runbook's role list changes with it.
+- [ ] **T75** SQL auditing to Log Analytics (A51), sign-ins and permission changes only: done
+      when the deploy's infra job succeeds and an audit row is visible in the workspace.
 
 ## Watch
 
@@ -40,6 +42,5 @@ built on its branch (A48); head-to-head can be switched on (A44). One T61 check 
 | Portfolio | T59–T60 | Consistency panel (A33); standards and seven domain reviews (A19–A33) |
 | Formats | T64, T66–T72 | Regular season only (A37), chart zoom (A36), `League:Format` (A38), the head-to-head record (A39), this week's matchups (A41–A43), the gate lifted, switched by `LEAGUE_FORMAT` (A44); T70 the champion (A45), T69 the playoff bracket (A46), T72b division standings, grouped only (A48) |
 | Cleanup | T73 | Repo-wide simplification and standards pass; the deploy's migrate sign-in (A40) |
-| Security | T75 | SQL server auditing to Log Analytics: sign-ins and permission changes only, no Defender (A51) |
 
 Settled questions: Q1–Q15, in design §14. Fixtures B1–B3, B5 captured.
