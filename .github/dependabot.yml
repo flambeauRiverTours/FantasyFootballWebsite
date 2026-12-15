@@ -38,6 +38,14 @@ updates:
       - dependency-name: FluentAssertions
         versions:
           - '>=8.0.0'
+      # EF Core, its migration tool and the Pkcs pin follow the net10 runtime;
+      # a new major is a deliberate move, not a weekly bump
+      - dependency-name: Microsoft.EntityFrameworkCore*
+        update-types: [version-update:semver-major]
+      - dependency-name: dotnet-ef
+        update-types: [version-update:semver-major]
+      - dependency-name: System.Security.Cryptography.Pkcs
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: npm
     directory: /web
@@ -67,3 +75,8 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: ci
+    groups:
+      # init and analyze refuse to run at different versions, so they move together
+      codeql:
+        patterns:
+          - github/codeql-action*
