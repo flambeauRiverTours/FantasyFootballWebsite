@@ -15,6 +15,10 @@ built on its branch (A48); head-to-head can be switched on (A44). One T61 check 
       storage is live. The runbook's role list changes with it.
 - [ ] **T75** SQL auditing to Log Analytics (A51), sign-ins and permission changes only: done
       when the deploy's infra job succeeds and an audit row is visible in the workspace.
+- [ ] **T76** Dependency cleanup. main went red when GHSA-jhxf-6qff-p2jg flagged System.Text.Json
+      11.0.0: move Microsoft.Extensions.* to 11.0.1 (done here). Then move CodeQL `init` and
+      `analyze` together, grouped in Dependabot (replaces #81, #130). Then rebase or close the
+      Dependabot backlog: close #112 and #136 as duplicate or off-major.
 
 ## Watch
 
