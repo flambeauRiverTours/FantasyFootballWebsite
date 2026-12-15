@@ -89,14 +89,14 @@ export default function App() {
               ) : payload.matchups ? (
                 <MatchupsPanel payload={payload} matchups={payload.matchups} />
               ) : null}
-              {consistency.length > 0 ? (
-                <ConsistencyPanel payload={payload} rows={consistency} />
-              ) : null}
               <ChartPanel payload={payload} />
               {hasRadar ? (
                 <Suspense fallback={null}>
                   <RadarPanel payload={payload} />
                 </Suspense>
+              ) : null}
+              {consistency.length > 0 ? (
+                <ConsistencyPanel payload={payload} rows={consistency} />
               ) : null}
             </main>
           </>
